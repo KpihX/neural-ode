@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Meta-script: execute notebooks, validate outputs, and audit metrics.json.
+
+This file contains NO mathematical or experimental logic. It only:
+  1. runs `uv run jupyter nbconvert --to notebook --execute --inplace`,
+  2. checks that executed code cells have outputs and no error outputs,
+  3. checks that exported figures exist,
+  4. checks that metrics.json is finite JSON and carries every headline number.
+All science lives in nbs/*.ipynb.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+NB_DIR = REPO / "nbs"
+OUT_DIR = NB_DIR / "figures_out"
+METRICS = OUT_DIR / "metrics.json"
+
+EXECUTED = (
+    "00_setup_and_solvers.ipynb",
+    "01_adjoint_bridge_and_ode_net.ipynb",
+    "02_lab2_pendulum_neural_ode.ipynb",
+)
+
+EXPECTED_FIGURES = (
+    "00_resnet_solvers.png",
+    "00_convergence.png",
+    "00_picard_failures.png",
+    "01_gradient_check.png",
+    "01_memory_scaling.png",
+    "01_solver_tolerance.png",
+    "01_backward_drift.png",
+    "01_vector_field.png",
+    "01_classification.png",
+    "02_data_regions.png",
+    "02_rollouts.png",
+    "02_phase_portrait.png",
+    "02_energy.png",
+    "02_lab3_sensitivity.png",
+)
+
+# Headline numbers cited in the slides. Each dotted path must exist in metrics.json.
+REQUIRED_NUMBERS = {
+    "notebook_00": (
+        "jax_enable_x64",
+        "resnet_equivalence.max_abs_diff",
+        "convergence.double_integrator.euler_order",
+        "convergence.double_integrator.rk4_order",
+        "convergence.damped_pendulum.euler_order",
+        "convergence.damped_pendulum.rk4_order",
+        "solvers.tsit5_steps",
+        "solvers.dopri5_steps",
+        "well_posedness.blowup.analytical_blowup_time",
+        "well_posedness.relay.final_amplitude",
+    ),
+    "notebook_01": (
+        "gradient_checks.alg1_vs_ad_rk4_rel",
+        "gradient_checks.alg1_vs_ad_diffrax_rel",
+        "gradient_checks.alg1_vs_fd_rel",
+        "memory.backprop_retained_bytes",
+        "memory.adjoint_retained_bytes",
+        "solvers.tolerances",
+        "solvers.steps",
+        "solvers.train_wallclock_s",
+        "backward_drift.smooth",
+        "backward_drift.stiff",
+        "backward_drift.checkpoint_1",
+        "backward_drift.checkpoint_8",
+        "classification.resnet_params",
+        "classification.odenet_params",
+        "classification.odenet_test_acc",
+        "classification.resnet_test_acc",
+        "classification.nfe_values",
+    ),
+    "notebook_02": (
+        "physics.g_over_l",
+        "physics.c",
+        "physics.dt",
+        "one_step.discrete_params",
+        "one_step.continuous_params",
+        "one_step.discrete_val_mse",
+        "one_step.continuous_val_mse",
+        "one_step.discrete_ood_mse",
+        "one_step.continuous_ood_mse",
+        "rollout_rmse.1x.discrete",
+        "rollout_rmse.1x.continuous",
+        "rollout_rmse.2x.discrete",
+        "rollout_rmse.2x.continuous",
+        "rollout_rmse.4x.discrete",
+        "rollout_rmse.4x.continuous",
+        "energy_drift.discrete",
+        "energy_drift.continuous",
+        "cost.discrete_wallclock_s",
+        "cost.continuous_wallclock_s",
+        "cost.continuous_nfe",
+        "lab3.sensitivity_ratio",
+    ),
+}
+
+
+def _get(data: dict, dotted: str):
+    cur = data
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return None
+        cur = cur[part]
+    return cur
+
+
+def _reject_constant(token: str):
+    raise ValueError(f"non-finite JSON constant in metrics.json: {token}")
+
+
+def execute(notebooks: list[str], timeout: int) -> int:
+    for name in notebooks:
+        nb = NB_DIR / name
+        if not nb.is_file():
+            print(f"MISSING notebook: {nb}")
+            return 1
+        cmd = [
+            "uv",
+            "run",
+            "jupyter",
+            "nbconvert",
+            "--to",
+            "notebook",
+            "--execute",
+            "--inplace",
+            f"--ExecutePreprocessor.timeout={timeout}",
+            str(nb.relative_to(REPO)),
+        ]
+        print("EXEC:", " ".join(cmd), flush=True)
+        result = subprocess.run(cmd, cwd=REPO, check=False)
+        if result.returncode != 0:
+            print(f"FAILED execution: {name} (exit {result.returncode})")
+            return result.returncode
+    return 0
+
+
+def check(notebooks: list[str]) -> int:
+    errors: list[str] = []
+
+    for name in notebooks:
+        nb = NB_DIR / name
+        if not nb.is_file():
+            errors.append(f"missing notebook: {name}")
+            continue
+        data = json.loads(nb.read_text(encoding="utf-8"))
+        code = [c for c in data.get("cells", []) if c.get("cell_type") == "code"]
+        unexecuted = [i for i, c in enumerate(code) if c.get("execution_count") is None]
+        if unexecuted:
+            errors.append(f"{name}: unexecuted code cells {unexecuted[:10]}")
+        for i, c in enumerate(code):
+            for out in c.get("outputs", []):
+                if out.get("output_type") == "error":
+                    errors.append(f"{name}: error output in code cell {i}: {out.get('ename')}")
+
+    for name in EXPECTED_FIGURES:
+        path = OUT_DIR / name
+        if not path.is_file() or path.stat().st_size < 1000:
+            errors.append(f"missing or empty figure: {path.name}")
+
+    if not METRICS.is_file():
+        errors.append(f"missing {METRICS.relative_to(REPO)}")
+        report(errors)
+        return 1
+
+    try:
+        metrics = json.loads(METRICS.read_text(encoding="utf-8"), parse_constant=_reject_constant)
+    except (ValueError, json.JSONDecodeError) as exc:
+        errors.append(f"metrics.json is not finite JSON: {exc}")
+        report(errors)
+        return 1
+
+    for section, paths in REQUIRED_NUMBERS.items():
+        if section not in metrics:
+            errors.append(f"metrics.json missing section: {section}")
+            continue
+        for dotted in paths:
+            value = _get(metrics[section], dotted)
+            if value is None:
+                errors.append(f"metrics.json missing {section}.{dotted}")
+            elif isinstance(value, float) and not math.isfinite(value):
+                errors.append(f"metrics.json non-finite {section}.{dotted}")
+
+    report(errors)
+    return 1 if errors else 0
+
+
+def report(errors: list[str]) -> None:
+    if errors:
+        print(f"verify_notebooks FAILED ({len(errors)} problem(s)):")
+        for err in errors:
+            print(f"  - {err}")
+    else:
+        print("verify_notebooks OK: notebooks executed, figures present, metrics complete and finite")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true", help="execute notebooks in place")
+    parser.add_argument("--check-only", action="store_true", help="validate outputs only")
+    parser.add_argument("--notebooks", nargs="+", default=list(EXECUTED))
+    parser.add_argument("--timeout", type=int, default=600)
+    args = parser.parse_args()
+
+    if not (args.execute or args.check_only):
+        parser.error("pass --execute or --check-only")
+    if args.execute:
+        rc = execute(args.notebooks, args.timeout)
+        if rc != 0:
+            return rc
+    return check(args.notebooks if args.execute else list(EXECUTED))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

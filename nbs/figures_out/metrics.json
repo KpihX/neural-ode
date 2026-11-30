@@ -1,0 +1,305 @@
+{
+  "notebook_00": {
+    "convergence": {
+      "damped_pendulum": {
+        "euler_errors": [
+          0.7259560311218755,
+          0.2729262915985089,
+          0.11695325768096698,
+          0.05401246286968464,
+          0.0259426455325813
+        ],
+        "euler_order": 1.0862672675534366,
+        "reference_at_T": [
+          0.6973322520726222,
+          0.522054154743837
+        ],
+        "rk4_errors": [
+          4.9115800760390904e-05,
+          3.1668758033731592e-06,
+          2.0066996309076046e-07,
+          1.262273940927372e-08,
+          7.91334664462795e-10
+        ],
+        "rk4_order": 3.99316050722703
+      },
+      "double_integrator": {
+        "euler_errors": [
+          0.07026211257429704,
+          0.035269199980139554,
+          0.017668447739347615,
+          0.008842599580699773,
+          0.004423382926853181
+        ],
+        "euler_order": 0.998976626224855,
+        "exact_at_T": [
+          1.0907025731743183,
+          1.4161468365471424
+        ],
+        "rk4_errors": [
+          1.0261240079856293e-08,
+          6.41277919655181e-10,
+          4.0079273233573076e-11,
+          2.504885188159278e-12,
+          1.574296248918472e-13
+        ],
+        "rk4_order": 3.9960027435289596
+      },
+      "dts": [
+        0.05,
+        0.025,
+        0.0125,
+        0.00625,
+        0.003125
+      ]
+    },
+    "jax_enable_x64": true,
+    "resnet_equivalence": {
+      "euler_dt1_step": [
+        1.1456563062257954,
+        0.2685247834990177
+      ],
+      "max_abs_diff": 0.0,
+      "resnet_step": [
+        1.1456563062257954,
+        0.2685247834990177
+      ]
+    },
+    "solvers": {
+      "accepted_steps": [
+        7,
+        13,
+        31,
+        75
+      ],
+      "dopri5_steps": 34,
+      "errors": [
+        0.02041122323665079,
+        7.699374533320924e-05,
+        3.4491302214334496e-07,
+        1.9657366845393653e-09
+      ],
+      "euler_dt001_error": 0.09065192281041434,
+      "steps": [
+        8,
+        14,
+        35,
+        81
+      ],
+      "tolerances": [
+        0.001,
+        1e-05,
+        1e-07,
+        1e-09
+      ],
+      "tsit5_steps": 35,
+      "wallclock_s": [
+        0.33714638600940816,
+        0.34015186899341643,
+        0.34101381100481376,
+        0.35840408099466003
+      ]
+    },
+    "versions": {
+      "diffrax": "0.7.2",
+      "jax": "0.12.1",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5"
+    },
+    "well_posedness": {
+      "blowup": {
+        "analytical_blowup_time": 1.0,
+        "numerical_crossing_time": 1.0800000000000007
+      },
+      "nonunique": {
+        "branch_t2_residual": 0.023405301159567626,
+        "branch_zero_residual": 0.0
+      },
+      "relay": {
+        "amplitudes": [
+          0.07,
+          0.03,
+          0.011,
+          0.006
+        ],
+        "dts": [
+          0.07,
+          0.03,
+          0.011,
+          0.006
+        ],
+        "final_amplitude": 0.006
+      }
+    }
+  },
+  "notebook_01": {
+    "backward_drift": {
+      "checkpoint_1": 0.0001678477884334839,
+      "checkpoint_8": 4.237263873108077e-10,
+      "nfe_backward": 62,
+      "nfe_forward": 68,
+      "nfe_ratio_backward_forward": 0.9117647058823529,
+      "smooth": 1.8572321458520946e-10,
+      "stiff": 0.0001678477884334839
+    },
+    "classification": {
+      "nfe_steps": [
+        0,
+        200,
+        400,
+        600,
+        799
+      ],
+      "nfe_values": [
+        3,
+        21,
+        23,
+        23,
+        23
+      ],
+      "odenet_params": 85,
+      "odenet_test_acc": 0.9114583730697632,
+      "odenet_train_acc": 1.0,
+      "odenet_wallclock_s": 2.623266134993173,
+      "resnet_params": 331,
+      "resnet_test_acc": 0.9895833730697632,
+      "resnet_train_acc": 1.0,
+      "resnet_wallclock_s": 0.4779944090114441
+    },
+    "gradient_checks": {
+      "ad_diffrax_grad": [
+        0.013200007430729863,
+        -0.09873970600255308,
+        0.27727601223465004
+      ],
+      "ad_rk4_grad": [
+        0.013200007430763397,
+        -0.09873970600240166,
+        0.2772760122348659
+      ],
+      "alg1_grad": [
+        0.013200007430566837,
+        -0.09873970600165595,
+        0.2772760122357254
+      ],
+      "alg1_vs_ad_diffrax_rel": 4.7853590349924355e-12,
+      "alg1_vs_ad_rk4_rel": 3.919309582308818e-12,
+      "alg1_vs_fd_rel": 5.625914638477628e-10,
+      "fd_grad": [
+        0.013200007462077501,
+        -0.09873970586299352,
+        0.2772760121505513
+      ],
+      "theta0": [
+        0.6,
+        -0.4,
+        0.3
+      ]
+    },
+    "memory": {
+      "L_values": [
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "adjoint_retained_bytes": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "backprop_retained_bytes": [
+        1024,
+        4096,
+        16384,
+        65536
+      ],
+      "ratio_at_last_L": 1170.2857142857142
+    },
+    "solvers": {
+      "final_losses": [
+        0.007366660953816198,
+        0.007369506039118271,
+        0.007369926060408545
+      ],
+      "steps": [
+        3,
+        4,
+        17
+      ],
+      "tolerances": [
+        0.001,
+        1e-05,
+        1e-09
+      ],
+      "train_wallclock_s": [
+        0.2893541009980254,
+        0.29493130299670156,
+        0.29625991798820905
+      ]
+    }
+  },
+  "notebook_02": {
+    "cost": {
+      "continuous_nfe": 375,
+      "continuous_nfe_2x": 733,
+      "continuous_nfe_4x": 1363,
+      "continuous_wallclock_s": 36.19790847400145,
+      "discrete_nfe": 200,
+      "discrete_wallclock_s": 1.5044565339921974
+    },
+    "energy_dissipation": {
+      "continuous": 1.3125807731257948,
+      "discrete": 1.4334346552632145,
+      "truth": 1.3186323673048477
+    },
+    "energy_drift": {
+      "continuous": 0.013935661411345612,
+      "discrete": 0.006303575846423715,
+      "truth": 0.0
+    },
+    "lab3": {
+      "adjoint_stored_states": 7,
+      "sensitivity_max": 0.2068755863069986,
+      "sensitivity_min": 0.013639424026712393,
+      "sensitivity_ratio": 15.167472314214963,
+      "shooting_jacobian_spectral_norm": 3.2551228893897317,
+      "shooting_stored_states": 200
+    },
+    "one_step": {
+      "continuous_ood_mse": 14.964071079421151,
+      "continuous_params": 4546,
+      "continuous_train_mse": 0.007009763559418309,
+      "continuous_val_mse": 0.007097748458370645,
+      "discrete_ood_mse": 15.116658419539698,
+      "discrete_params": 4546,
+      "discrete_train_mse": 0.007224812152995325,
+      "discrete_val_mse": 0.007065276760386624
+    },
+    "physics": {
+      "c": 0.1,
+      "dt": 0.05,
+      "g_over_l": 9.81,
+      "training_horizon_s": 10.0
+    },
+    "rollout_rmse": {
+      "1x": {
+        "continuous": 0.4203163917181355,
+        "discrete": 0.33444465733324696
+      },
+      "2x": {
+        "continuous": 0.48632095603396625,
+        "discrete": 0.3716533838073455
+      },
+      "4x": {
+        "continuous": 0.4292053567942126,
+        "discrete": 0.3632938202574629
+      },
+      "ood_1x": {
+        "continuous": 5.474579478842555,
+        "discrete": 5.098007432251227
+      }
+    }
+  }
+}

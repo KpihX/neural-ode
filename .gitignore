@@ -1,0 +1,28 @@
+# Copied (not symlinked) and adapted from k-presentation/assets/.gitignore.
+# Symlinks break Git; keep this as a regular file.
+
+# Local environments and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+nbs/.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Untracked local context and planning notes (per k-presentation doctrine)
+AGENTS.md
+FINAL.md
+log.md
+
+# Source material: PDFs and third-party clones are reference material,
+# not authored code. They are preserved locally, never versioned here.
+refs/
+
+# Local seed of the former Warwick deck (without its .venv); Stage 3 turns the
+# presentation into a git submodule at neural-ode-presentation/.
+deck-seed/
+
+# Stage 3 will add neural-ode-presentation/ as a git submodule here.
+# nbs/*.ipynb and nbs/figures_out/ are DELIBERATELY tracked (no ignore rule).
+.DS_Store
