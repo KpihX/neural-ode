@@ -13,11 +13,16 @@ Lagrange multiplier of the dynamics*.
 ## Quickstart
 
 ```bash
+git clone --recurse-submodules https://github.com/KpihX/neural-ode.git
+cd neural-ode
 make sync         # uv sync (UV-FIRST, never pip)
 make check        # dash gate, then notebook output/metrics contract
 make execute-nbs  # nbconvert --execute --inplace, then verify
-make export-figs  # copy nbs/figures_out/* into the Stage 3 submodule (if present)
 make status       # git status + short inventory
+
+# Build the presentation submodule from scratch
+cd neural-ode-presentation
+make build        # uv sync, figs, anims, check, deck, preview
 ```
 
 Python >= 3.12. JAX runs in **64-bit mode** in every notebook
@@ -29,13 +34,13 @@ Python >= 3.12. JAX runs in **64-bit mode** in every notebook
 |---|---|---|
 | `nbs/00_setup_and_solvers.ipynb` | ResNet as Euler, RK4/diffrax, convergence orders, Picard failure modes | executed, numbers in `figures_out/metrics.json` |
 | `nbs/01_adjoint_bridge_and_ode_net.ipynb` | Pontryagin costate bridge, Algorithm 1, gradient checks, memory, 2D ODE-Net | executed, numbers in `figures_out/metrics.json` |
-| `nbs/02_lab2_pendulum_neural_ode.ipynb` | Exact Lab 2 pendulum: discrete Euler NN versus continuous Neural ODE | executed, numbers in `figures_out/metrics.json` |
+| `nbs/02_lab2_pendulum_neural_ode.ipynb` | Exact Lab 2 pendulum: 3-way benchmark (Discrete NN vs Chen et al. Neural ODE vs Dissipative pH-ODE) | executed, numbers in `figures_out/metrics.json` |
 | `nbs/03_part2_cnf_todo.ipynb` | Starter for Hamed Sare (CNF / Liouville / FFJORD) | TODO, intentionally not executed |
 | `nbs/04_part3_latent_ode_todo.ipynb` | Starter for Hamza Guelzim (Latent ODEs) | TODO, intentionally not executed |
-| `nbs/figures_out/` | Verified PNGs and `metrics.json` | tracked, one source of truth for slide numbers |
+| `nbs/figures_out/` | Verified PNGs, `pendulum_trajectories.npz`, and `metrics.json` | tracked, one source of truth for slide numbers |
 | `refs/` | Paper PDF, topic PDF, three shallow upstream clones | local source material, gitignored |
 | `scripts/` | Meta-code only: dash gate, notebook verification, figure export | zero experiment logic |
-| `neural-ode-presentation/` | Slide deck as a git submodule | added in Stage 3 |
+| `neural-ode-presentation/` | Slide deck as a git submodule (`KpihX/neural-ode-presentation`) | 17 main slides + 5 annexes, 2 MP4s |
 
 `metrics.json` is append-only by notebook: `00` creates it, `01` and `02` add their
 own top-level sections. No number in the slides may be invented; every cited value
