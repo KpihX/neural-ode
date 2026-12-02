@@ -241,65 +241,133 @@
     }
   },
   "notebook_02": {
-    "cost": {
-      "continuous_nfe": 375,
-      "continuous_nfe_2x": 733,
-      "continuous_nfe_4x": 1363,
-      "continuous_wallclock_s": 36.19790847400145,
-      "discrete_nfe": 200,
-      "discrete_wallclock_s": 1.5044565339921974
-    },
-    "energy_dissipation": {
-      "continuous": 1.3125807731257948,
-      "discrete": 1.4334346552632145,
-      "truth": 1.3186323673048477
-    },
-    "energy_drift": {
-      "continuous": 0.013935661411345612,
-      "discrete": 0.006303575846423715,
-      "truth": 0.0
-    },
-    "lab3": {
-      "adjoint_stored_states": 7,
-      "sensitivity_max": 0.2068755863069986,
-      "sensitivity_min": 0.013639424026712393,
-      "sensitivity_ratio": 15.167472314214963,
-      "shooting_jacobian_spectral_norm": 3.2551228893897317,
-      "shooting_stored_states": 200
-    },
-    "one_step": {
-      "continuous_ood_mse": 14.964071079421151,
-      "continuous_params": 4546,
-      "continuous_train_mse": 0.007009763559418309,
-      "continuous_val_mse": 0.007097748458370645,
-      "discrete_ood_mse": 15.116658419539698,
-      "discrete_params": 4546,
-      "discrete_train_mse": 0.007224812152995325,
-      "discrete_val_mse": 0.007065276760386624
-    },
     "physics": {
+      "g_over_l": 9.81,
       "c": 0.1,
       "dt": 0.05,
-      "g_over_l": 9.81,
-      "training_horizon_s": 10.0
+      "obs_noise_sigma": 0.02
+    },
+    "models": {
+      "discrete": {
+        "params": 2594,
+        "train_wallclock_s": 1.4224900270055514
+      },
+      "neural_ode": {
+        "params": 2594,
+        "train_wallclock_s": 33.892772266000975
+      },
+      "ph_ode": {
+        "params": 68,
+        "train_wallclock_s": 14.93695022299653,
+        "recovered_g_over_l": 9.803716344381488,
+        "recovered_c": 0.1004932985696296
+      }
+    },
+    "benchmarks": {
+      "1x": {
+        "discrete": {
+          "rmse": 0.11926362003482872,
+          "energy_drift": 0.06489349698134167,
+          "nfe": 100
+        },
+        "neural_ode": {
+          "rmse": 0.043506538522726644,
+          "energy_drift": 0.17907348772435294,
+          "nfe": 312
+        },
+        "ph_ode": {
+          "rmse": 0.005162644504794399,
+          "energy_drift": 2.9911993041339492e-05,
+          "nfe": 300
+        }
+      },
+      "2x": {
+        "discrete": {
+          "rmse": 0.2284443371785941,
+          "energy_drift": 0.1469076459251625,
+          "nfe": 200
+        },
+        "neural_ode": {
+          "rmse": 0.07431112012823303,
+          "energy_drift": 0.35757979216892677,
+          "nfe": 624
+        },
+        "ph_ode": {
+          "rmse": 0.006700947563900172,
+          "energy_drift": 7.244848552307355e-05,
+          "nfe": 594
+        }
+      },
+      "4x": {
+        "discrete": {
+          "rmse": 0.28017994447763056,
+          "energy_drift": 0.2634219841956432,
+          "nfe": 400
+        },
+        "neural_ode": {
+          "rmse": 0.08708649911067182,
+          "energy_drift": 0.6721828471527853,
+          "nfe": 1236
+        },
+        "ph_ode": {
+          "rmse": 0.007654181500511053,
+          "energy_drift": 0.00024963516245271307,
+          "nfe": 1182
+        }
+      },
+      "ood_1x": {
+        "discrete": {
+          "rmse": 0.6325109242049735,
+          "energy_drift": 3.536408129420998,
+          "nfe": 100
+        },
+        "neural_ode": {
+          "rmse": 0.606362448904022,
+          "energy_drift": 3.759646830527272,
+          "nfe": 282
+        },
+        "ph_ode": {
+          "rmse": 0.007958614538943018,
+          "energy_drift": 1.8139733609009535e-05,
+          "nfe": 276
+        }
+      }
     },
     "rollout_rmse": {
       "1x": {
-        "continuous": 0.4203163917181355,
-        "discrete": 0.33444465733324696
+        "discrete": 0.11926362003482872,
+        "continuous": 0.043506538522726644,
+        "ph_ode": 0.005162644504794399
       },
       "2x": {
-        "continuous": 0.48632095603396625,
-        "discrete": 0.3716533838073455
+        "discrete": 0.2284443371785941,
+        "continuous": 0.07431112012823303,
+        "ph_ode": 0.006700947563900172
       },
       "4x": {
-        "continuous": 0.4292053567942126,
-        "discrete": 0.3632938202574629
+        "discrete": 0.28017994447763056,
+        "continuous": 0.08708649911067182,
+        "ph_ode": 0.007654181500511053
       },
       "ood_1x": {
-        "continuous": 5.474579478842555,
-        "discrete": 5.098007432251227
+        "discrete": 0.6325109242049735,
+        "continuous": 0.606362448904022,
+        "ph_ode": 0.007958614538943018
       }
+    },
+    "energy_drift": {
+      "truth": 0.0,
+      "discrete": 0.2634219841956432,
+      "continuous": 0.6721828471527853,
+      "ph_ode": 0.00024963516245271307
+    },
+    "cost": {
+      "discrete_wallclock_s": 1.4224900270055514,
+      "continuous_wallclock_s": 33.892772266000975,
+      "ph_ode_wallclock_s": 14.93695022299653,
+      "discrete_nfe": 100,
+      "continuous_nfe": 312,
+      "ph_ode_nfe": 300
     }
   }
 }
