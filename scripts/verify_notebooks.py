@@ -23,11 +23,7 @@ NB_DIR = REPO / "nbs"
 OUT_DIR = NB_DIR / "figures_out"
 METRICS = OUT_DIR / "metrics.json"
 
-EXECUTED = (
-    "00_setup_and_solvers.ipynb",
-    "01_adjoint_bridge_and_ode_net.ipynb",
-    "02_lab2_pendulum_neural_ode.ipynb",
-)
+EXECUTED = ("01_part1_ode_net_and_ph_ode.ipynb",)
 
 EXPECTED_FIGURES = (
     "00_resnet_solvers.png",
@@ -153,6 +149,10 @@ def check(notebooks: list[str]) -> int:
             errors.append(f"missing notebook: {name}")
             continue
         data = json.loads(nb.read_text(encoding="utf-8"))
+        for i, cell in enumerate(data.get("cells", []), 1):
+            source = "".join(cell.get("source", []))
+            if "\u2013" in source or "\u2014" in source:
+                errors.append(f"{name}: use ASCII dashes in cell {i}")
         code = [c for c in data.get("cells", []) if c.get("cell_type") == "code"]
         unexecuted = [i for i, c in enumerate(code) if c.get("execution_count") is None]
         if unexecuted:
@@ -166,6 +166,10 @@ def check(notebooks: list[str]) -> int:
         path = OUT_DIR / name
         if not path.is_file() or path.stat().st_size < 1000:
             errors.append(f"missing or empty figure: {path.name}")
+
+    trajectories = OUT_DIR / "pendulum_trajectories.npz"
+    if not trajectories.is_file() or trajectories.stat().st_size == 0:
+        errors.append(f"missing or empty trajectory archive: {trajectories.name}")
 
     if not METRICS.is_file():
         errors.append(f"missing {METRICS.relative_to(REPO)}")

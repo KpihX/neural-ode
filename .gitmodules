@@ -1,3 +1,6 @@
 [submodule "neural-ode-presentation"]
 	path = neural-ode-presentation
 	url = git@github.com:KpihX/neural-ode-presentation.git
+[submodule "neural-ode-report"]
+	path = neural-ode-report
+	url = git@github.com:KpihX/neural-ode-report.git

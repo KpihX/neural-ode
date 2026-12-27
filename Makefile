@@ -1,8 +1,6 @@
 SHELL := /bin/bash
 
-NBS := nbs/00_setup_and_solvers.ipynb \
-       nbs/01_adjoint_bridge_and_ode_net.ipynb \
-       nbs/02_lab2_pendulum_neural_ode.ipynb
+NBS := nbs/01_part1_ode_net_and_ph_ode.ipynb
 
 .PHONY: help sync check execute-nbs export-figs clean status
 
