@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-NBS := nbs/01_part1_ode_net_and_ph_ode.ipynb
+NBS := nbs/01_part1_ode_net_and_ph_ode.ipynb nbs/02_part2_continuous_normalizing_flows.ipynb
 
 .PHONY: help sync check execute-nbs export-figs clean status
 

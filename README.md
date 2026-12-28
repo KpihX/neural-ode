@@ -35,7 +35,7 @@ Python >= 3.12. JAX runs in **64-bit mode** in every notebook
 | `nbs/00_setup_and_solvers.ipynb` | ResNet as Euler, RK4/diffrax, convergence orders, Picard failure modes | executed, numbers in `figures_out/metrics.json` |
 | `nbs/01_adjoint_bridge_and_ode_net.ipynb` | Pontryagin costate bridge, Algorithm 1, gradient checks, memory, 2D ODE-Net | executed, numbers in `figures_out/metrics.json` |
 | `nbs/02_lab2_pendulum_neural_ode.ipynb` | Exact Lab 2 pendulum: 3-way benchmark (Discrete NN vs Chen et al. Neural ODE vs Dissipative pH-ODE) | executed, numbers in `figures_out/metrics.json` |
-| `nbs/03_part2_cnf_todo.ipynb` | Starter for Hamed Sare (CNF / Liouville / FFJORD) | TODO, intentionally not executed |
+| `nbs/02_part2_continuous_normalizing_flows.ipynb` | Part II (Hamed Sare): Theorem 1 checks, planar CNF vs planar flow on two moons, width vs depth, costate of log p, solver cost, kinetic regularization | executed, numbers in `figures_out/metrics.json` (sections `notebook_03a` to `notebook_03d`) |
 | `nbs/04_part3_latent_ode_todo.ipynb` | Starter for Hamza Guelzim (Latent ODEs) | TODO, intentionally not executed |
 | `nbs/figures_out/` | Verified PNGs, `pendulum_trajectories.npz`, and `metrics.json` | tracked, one source of truth for slide numbers |
 | `refs/` | Paper PDF, topic PDF, three shallow upstream clones | local source material, gitignored |
@@ -51,7 +51,7 @@ must appear there.
 | Part | Owner | Notebook |
 |---|---|---|
 | 1, ODE-NET | KpihX | `01`, `02` (plus `00` as the Lab 0 / HW1 bridge) |
-| 2, CNF | Hamed Sare | `03` |
+| 2, CNF | Hamed Sare | `02_part2` (metrics sections `notebook_03a` to `notebook_03d`) |
 | 3, Latent ODE | Hamza Guelzim | `04` |
 
 Finish work by **2 December 2026**; reserve 2 to 9 December for presentation prep;

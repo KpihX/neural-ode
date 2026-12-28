@@ -23,7 +23,10 @@ NB_DIR = REPO / "nbs"
 OUT_DIR = NB_DIR / "figures_out"
 METRICS = OUT_DIR / "metrics.json"
 
-EXECUTED = ("01_part1_ode_net_and_ph_ode.ipynb",)
+EXECUTED = (
+    "01_part1_ode_net_and_ph_ode.ipynb",
+    "02_part2_continuous_normalizing_flows.ipynb",
+)
 
 EXPECTED_FIGURES = (
     "00_resnet_solvers.png",
@@ -40,6 +43,20 @@ EXPECTED_FIGURES = (
     "02_phase_portrait.png",
     "02_energy.png",
     "02_lab3_sensitivity.png",
+    "03a_linear_flow.png",
+    "03a_mass_conservation.png",
+    "03a_jacobi.png",
+    "03a_hutchinson.png",
+    "03b_learning_curves.png",
+    "03b_densities.png",
+    "03b_transport.png",
+    "03c_width_vs_depth.png",
+    "03c_costate.png",
+    "03c_solver_steps.png",
+    "03c_tolerance.png",
+    "03c_det_vs_trace.png",
+    "03d_kinetic_sweep.png",
+    "03d_paths_and_densities.png",
 )
 
 # Headline numbers cited in the slides. Each dotted path must exist in metrics.json.
@@ -97,6 +114,35 @@ REQUIRED_NUMBERS = {
         "cost.discrete_wallclock_s",
         "cost.continuous_wallclock_s",
         "cost.ph_ode_wallclock_s",
+    ),
+    "notebook_03a": (
+        "theorem1_linear.max_logp_error",
+        "mass_conservation.integral",
+        "jacobi_slope",
+        "hutchinson",
+    ),
+    "notebook_03b": (
+        "trace_closed_form_error",
+        "nf_K64.test_nll",
+        "nf_K64.mass",
+        "cnf_M64.test_nll",
+        "cnf_M64.params",
+        "cnf_M64.params_planar",
+        "cnf_M64.params_gate",
+        "cnf_M64.mass",
+    ),
+    "notebook_03c": (
+        "width_vs_depth",
+        "costate.max_abs_a_ell_minus_1",
+        "adjoint_vs_backprop_rel_error",
+        "solver_steps.first",
+        "solver_steps.last",
+        "tolerance_sweep.points",
+        "det_vs_trace.ratio_at_256",
+    ),
+    "notebook_03d": (
+        "lambdas",
+        "runs",
     ),
 }
 
